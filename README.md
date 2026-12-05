@@ -2,7 +2,7 @@
 
 Saudi gold price tracker - live spot price for 24K, 21K, 18K and 14K gold in **SAR per gram**, with a few everyday tools on top.
 
-Live: https://gold-gram-iqnob6.freebuff.site
+Live: https://gold-gram.freebuff.site
 
 ## What's in it
 

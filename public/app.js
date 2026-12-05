@@ -26,7 +26,7 @@ const LS = {
 
 const STRINGS = {
   en: {
-    title: "Gold Gram — Live Gold Price in Saudi Riyals",
+    title: "Gold Gram - Live Gold Price in Saudi Riyals",
     metaDesc:
       "Live gold price per gram in Saudi Riyals for 24K, 21K, 18K and 14K, a buy calculator, a zakat calculator, a gold value tool and price history.",
     brand: "Gold Gram",
@@ -36,7 +36,7 @@ const STRINGS = {
     spotNote: "spot price — before the shop adds a riyal",
     stampTop: "Today’s rate",
     chartNote: "one line, one year of daily closes",
-    colophon: "One page. No account, no ads, no tracking. Built in Riyadh.",
+    colophon: "One page. No account, no ads, no tracking.",
     signature: "— thanks for checking in",
     langLabel: "العربية",
     showIn: "Show prices in",
@@ -131,7 +131,7 @@ const STRINGS = {
     footerCredit2: "· Not investment advice.",
   },
   ar: {
-    title: "جرام الذهب — سعر الذهب اليوم بالريال السعودي",
+    title: "جرام الذهب - سعر الذهب اليوم بالريال السعودي",
     metaDesc:
       "سعر جرام الذهب اليوم بالريال السعودي لعيارات 24 و21 و18 و14، مع حاسبة شراء وحاسبة زكاة وأداة لتقييم الذهب وسجل للأسعار.",
     brand: "جرام الذهب",
@@ -141,7 +141,7 @@ const STRINGS = {
     spotNote: "السعر الفوري — قبل أن يضيف المحل ريالاً",
     stampTop: "سعر اليوم",
     chartNote: "خط واحد، سنة من الإغلاقات اليومية",
-    colophon: "صفحة واحدة. بلا حساب، بلا إعلانات، بلا تتبّع. صُنعت في الرياض.",
+    colophon: "صفحة واحدة. بلا حساب، بلا إعلانات، بلا تتبّع.",
     signature: "— شكراً لمرورك",
     langLabel: "English",
     showIn: "اعرض السعر",
