@@ -1,21 +1,21 @@
 # Gold Gram
 
-Saudi gold price tracker — live spot price for 24K, 21K, 18K and 14K gold in **SAR per gram**, with a few everyday tools on top.
+Saudi gold price tracker - live spot price for 24K, 21K, 18K and 14K gold in **SAR per gram**, with a few everyday tools on top.
 
 Live: https://gold-gram-iqnob6.freebuff.site
 
 ## What's in it
 
-- **Spot board** — per-gram price for each karat, purity, and the day's change, with a "market closed" state on weekends.
-- **Unit switch** — gram ⇄ tola.
-- **Buy calculator** — weight × karat × making charge, VAT included.
-- **Gold value / basket** — value a set of pieces at once.
-- **Zakat helper** — nisab threshold in SAR and the 2.5% due.
-- **Price history** — 5-year chart with a what-if slider.
-- **Price alerts** — local threshold alerts saved in the browser.
-- **Share** — WhatsApp text + copy-to-clipboard summary.
-- **Bilingual** — English and Arabic (full RTL) in one URL, toggled without a reload.
-- **Offline** — last-known prices are cached, so the page still renders without a network.
+- **Spot board** - per-gram price for each karat, purity, and the day's change, with a "market closed" state on weekends.
+- **Unit switch** - gram ⇄ tola.
+- **Buy calculator** - weight × karat × making charge, VAT included.
+- **Gold value / basket** - value a set of pieces at once.
+- **Zakat helper** - nisab threshold in SAR and the 2.5% due.
+- **Price history** - 5-year chart with a what-if slider.
+- **Price alerts** - local threshold alerts saved in the browser.
+- **Share** - WhatsApp text + copy-to-clipboard summary.
+- **Bilingual** - English and Arabic (full RTL) in one URL, toggled without a reload.
+- **Offline** - last-known prices are cached, so the page still renders without a network.
 
 Design is deliberately hand-made: paper grain, ruled ticket cards, ink underlines and handwritten notes rather than a stock dashboard look.
 
