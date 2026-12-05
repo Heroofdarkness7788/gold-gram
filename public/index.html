@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gold Gram — Live Gold Price in Saudi Riyals</title>
+    <meta
+      name="description"
+      content="Live gold price per gram in Saudi Riyals for 24K, 21K, 18K and 14K, a buy calculator, a zakat calculator, a gold value tool and price history."
+    />
+    <meta name="theme-color" content="#f8f4ec" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Karla:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d9b44a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23100d09' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Au</span>
+        <span class="brand-text">
+          <strong data-i18n="brand">Gold Gram</strong>
+          <small data-i18n="tagline">Live gold prices · Saudi Arabia</small>
+        </span>
+      </div>
+      <div class="header-meta">
+        <button class="lang-btn" id="langBtn" type="button">العربية</button>
+        <span class="currency-chip">SAR</span>
+        <span id="liveBadge" class="live-badge is-idle">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="liveText">Connecting…</span>
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <p class="note-strip">
+        <span class="hand" data-i18n="makerNote">
+          I built this because I got tired of clicking through dealer pages to answer one question:
+          what is gold today? No account, no ads, nothing to sign up for.
+        </span>
+      </p>
+
+      <section class="hero">
+        <article class="card spot-card">
+          <span class="stamp" aria-hidden="true">
+            <span data-i18n="stampTop">Today’s rate</span>
+            <strong id="stampDate">—</strong>
+          </span>
+          <div class="spot-main">
+            <p class="eyebrow" id="spotEyebrow">Spot price · 24K per gram</p>
+            <p class="spot-price" id="spotPrice">—</p>
+            <div class="spot-foot">
+              <span class="delta" id="spotDelta"></span>
+              <span class="updated" id="spotUpdated">Fetching live price…</span>
+            </div>
+            <p class="margin-note" data-i18n="spotNote">
+              spot price — before the shop adds a riyal
+            </p>
+            <p class="market-note" id="marketNote" hidden></p>
+          </div>
+          <dl class="spot-facts">
+            <div>
+              <dt data-i18n="factOz">Gold spot / oz</dt>
+              <dd id="ounceUsd">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="factFx">USD → SAR</dt>
+              <dd id="fxRate">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="factKilo">Per kilo (24K)</dt>
+              <dd id="kiloSar">—</dd>
+            </div>
+          </dl>
+        </article>
+
+        <div class="karat-block">
+          <div class="karat-tools">
+            <span class="karat-tools-label" data-i18n="showIn">Show prices in</span>
+            <div class="unit-switch" role="group" aria-label="Price unit">
+              <button type="button" class="unit-opt is-active" data-unit="gram" data-i18n="unitShortGram">g</button>
+              <button type="button" class="unit-opt" data-unit="tola" data-i18n="unitShortTola">tola</button>
+              <button type="button" class="unit-opt" data-unit="oz" data-i18n="unitShortOz">oz</button>
+            </div>
+          </div>
+          <div class="karats" id="karatGrid" aria-label="Price per gram by karat"></div>
+        </div>
+      </section>
+
+      <section class="share-bar">
+        <p class="share-lead" id="shareLead"></p>
+        <div class="share-actions">
+          <a
+            class="btn btn-wa"
+            id="waShare"
+            href="https://wa.me/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4c1.45.79 3.08 1.2 4.68 1.2 5.44 0 9.85-4.4 9.85-9.84C21.89 6.4 17.47 2 12.04 2Zm5.75 13.9c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.05.24-3.54-.73-2.99-1.18-4.87-4.27-5.02-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18.01.42-.07.65.5.24.58.81 1.98.88 2.12.07.15.12.32.02.51-.1.2-.34.5-.55.72-.2.22-.3.33-.17.57.13.24.58.96 1.24 1.55.85.76 1.57 1 1.81 1.11.24.12.38.1.52-.06.14-.16.61-.71.77-.96.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.65-.18 1.33Z"
+              />
+            </svg>
+            <span data-i18n="shareWa">Share on WhatsApp</span>
+          </a>
+          <button type="button" class="btn btn-ghost" id="copyBtn">
+            <span id="copyLabel" data-i18n="shareCopy">Copy price</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="lower">
+        <article class="card calc-card">
+          <h2 data-i18n="calcTitle">Buy calculator</h2>
+          <p class="hint" data-i18n="calcHint">
+            Shops quote the gold value, then add making charge and 15% VAT.
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="weight" data-i18n="weightGrams">Weight (grams)</label>
+              <input id="weight" type="number" min="0" step="0.1" value="10" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="weightUnit" data-i18n="weightUnit">Unit</label>
+              <select id="weightUnit">
+                <option value="gram" data-i18n="unitShortGram">g</option>
+                <option value="tola" data-i18n="unitShortTola">tola</option>
+                <option value="oz" data-i18n="unitShortOz">oz</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="karatSelect" data-i18n="karatLabel">Karat</label>
+            <select id="karatSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="making" data-i18n="makingLabel">Making charge (SAR per gram)</label>
+            <input id="making" type="number" min="0" step="1" value="15" inputmode="decimal" />
+          </div>
+
+          <label class="switch">
+            <input id="vat" type="checkbox" checked />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span data-i18n="vatLabel">Add 15% VAT</span>
+          </label>
+
+          <div class="receipt">
+            <div class="receipt-row">
+              <span data-i18n="goldValue">Gold value</span>
+              <span id="outGold">—</span>
+            </div>
+            <div class="receipt-row">
+              <span data-i18n="makingCharge">Making charge</span>
+              <span id="outMaking">—</span>
+            </div>
+            <div class="receipt-row">
+              <span data-i18n="vatRow">VAT (15%)</span>
+              <span id="outVat">—</span>
+            </div>
+            <div class="receipt-row total">
+              <span data-i18n="totalToPay">Total to pay</span>
+              <span id="outTotal">—</span>
+            </div>
+            <div class="receipt-row muted">
+              <span data-i18n="buyback">Indicative buyback (no VAT/making)</span>
+              <span id="outBuyback">—</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h2 data-i18n="chartTitle">Price history</h2>
+              <p class="hint" id="chartSub" data-i18n="chartHint">24K price per gram in SAR</p>
+            </div>
+            <div class="ranges" role="group" aria-label="Chart range">
+              <button type="button" class="range" data-days="30">1M</button>
+              <button type="button" class="range" data-days="90">3M</button>
+              <button type="button" class="range is-active" data-days="370">1Y</button>
+              <button type="button" class="range" data-days="1825">5Y</button>
+            </div>
+          </div>
+
+          <div class="chart-host" id="chartHost">
+            <p class="chart-empty">Loading history…</p>
+            <div class="tooltip" id="chartTip" hidden>
+              <span id="tipDate"></span>
+              <strong id="tipValue"></strong>
+            </div>
+          </div>
+          <p class="chart-note hand" data-i18n="chartNote">
+            one line, one year of daily closes
+          </p>
+
+          <dl class="chart-stats">
+            <div>
+              <dt data-i18n="statHigh">Range high / gram</dt>
+              <dd id="statHigh">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="statLow">Range low / gram</dt>
+              <dd id="statLow">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="statChange">Range change</dt>
+              <dd id="statReturn">—</dd>
+            </div>
+          </dl>
+
+          <p class="what-if" id="whatIf"></p>
+        </article>
+      </section>
+
+      <section class="tools">
+        <article class="card tool-card">
+          <h2 data-i18n="zakatTitle">Zakat on gold</h2>
+          <p class="hint" data-i18n="zakatHint">
+            Zakat is 2.5% of the gold value once your holdings reach the nisab of 85 g of 24K
+            gold.
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="zWeight" data-i18n="weightGrams">Weight (grams)</label>
+              <input id="zWeight" type="number" min="0" step="0.1" value="100" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="zKarat" data-i18n="karatLabel">Karat</label>
+              <select id="zKarat"></select>
+            </div>
+          </div>
+
+          <dl class="mini-facts">
+            <div>
+              <dt data-i18n="zakatEquiv">24K equivalent</dt>
+              <dd id="zEquiv">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="zakatNisab">Nisab value (85 g)</dt>
+              <dd id="zNisab">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="zakatValue">Gold is worth</dt>
+              <dd id="zValue">—</dd>
+            </div>
+          </dl>
+
+          <div class="zakat-due">
+            <span data-i18n="zakatDue">Zakat due (2.5%)</span>
+            <strong id="zDue">—</strong>
+          </div>
+          <p class="hint" id="zNote" hidden></p>
+        </article>
+
+        <article class="card tool-card">
+          <h2 data-i18n="basketTitle">Value my gold</h2>
+          <p class="hint" data-i18n="basketHint">
+            Add what you own to see its worth at today’s price.
+          </p>
+
+          <div class="basket-list" id="basketList"></div>
+          <button type="button" class="link-btn" id="basketAdd" data-i18n="basketAdd">
+            + Add item
+          </button>
+
+          <dl class="mini-facts">
+            <div>
+              <dt data-i18n="basketGrams">Total weight</dt>
+              <dd id="basketGrams">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="basketEquiv">24K equivalent</dt>
+              <dd id="basketEquiv">—</dd>
+            </div>
+          </dl>
+
+          <div class="zakat-due">
+            <span data-i18n="basketTotal">Total value</span>
+            <strong id="basketTotal">—</strong>
+          </div>
+        </article>
+
+        <article class="card tool-card">
+          <h2 data-i18n="alertTitle">Price alert</h2>
+          <p class="hint" data-i18n="alertHint">
+            Get a notification when 21K crosses your target.
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="alertPrice" data-i18n="alertTarget">Target (SAR per gram)</label>
+              <input id="alertPrice" type="number" min="0" step="1" value="500" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="alertKarat" data-i18n="karatLabel">Karat</label>
+              <select id="alertKarat"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="alertDir" data-i18n="alertDirAbove">Goes above</label>
+            <select id="alertDir">
+              <option value="above" data-i18n="alertDirAbove">Goes above</option>
+              <option value="below" data-i18n="alertDirBelow">Drops below</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-wide" id="alertSave" data-i18n="alertSave">
+            Set alert
+          </button>
+
+          <div class="alert-active" id="alertActive" hidden>
+            <span id="alertActiveText"></span>
+            <button type="button" class="link-btn" id="alertCancel" data-i18n="alertRemove">
+              Remove
+            </button>
+          </div>
+
+          <p class="alert-status" id="alertStatus"></p>
+          <div class="alert-banner" id="alertBanner" hidden></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="footerNote">
+        Prices are spot conversions to Saudi riyals, refreshed about once a minute. Shops add
+        making charges and VAT, so their prices usually come out a little higher.
+      </p>
+      <p class="muted">
+        <span data-i18n="footerCredit">Market data by</span>
+        <a href="https://xaus.com" target="_blank" rel="noreferrer">xaus.com</a>
+        <span data-i18n="footerCredit2">· Not investment advice.</span>
+      </p>
+      <p class="colophon" data-i18n="colophon">
+        One page. No account, no ads, no tracking. Built in Riyadh.
+      </p>
+      <p class="signature" data-i18n="signature">— thanks for checking in</p>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
