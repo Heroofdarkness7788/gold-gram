@@ -33,7 +33,7 @@ const STRINGS = {
     tagline: "the gold price, without the runaround",
     makerNote:
       "I got tired of clicking through dealer pages to answer one question: what is gold today? So I built this. No account, no ads, nothing to sign up for.",
-    spotNote: "spot price — before the shop adds a riyal",
+    spotNote: "spot price - before the shop adds a riyal",
     stampTop: "Today’s rate",
     chartNote: "one line, one year of daily closes",
     colophon: "One page. No account, no ads, no tracking.",
@@ -69,13 +69,13 @@ const STRINGS = {
     deltaVs: "{arrow} {amount} ({pct}%) vs previous close",
     karatLabel: "Karat",
     karatName: "{n}K",
-    karatOption: "{n}K — {code}",
+    karatOption: "{n}K - {code}",
     shareLead: "{karat}K is {price} {unit} right now",
     shareWa: "Share on WhatsApp",
     shareCopy: "Copy price",
     shareCopied: "Copied",
-    shareText:
-      "Today’s 21K gold price in Saudi Arabia: {price} per gram — {date}\n{url}",
+    shareText: "Gold in Saudi Arabia today - {date}\n{lines}\n\n{url}",
+    shareLine: "{karat}K per gram: {price}",
     calcTitle: "What it’ll cost you",
     calcHint: "Gold value, then the shop’s making charge and 15% VAT.",
     weightGrams: "Weight (grams)",
@@ -89,12 +89,12 @@ const STRINGS = {
     buyback: "Indicative buyback (no VAT/making)",
     notAdded: "Not added",
     chartTitle: "The price, drawn out",
-    chartHint: "24K per gram in SAR — hover any day.",
+    chartHint: "24K per gram in SAR - hover any day.",
     chartAria: "Gold price per gram in Saudi Riyals over the selected period",
     statHigh: "Range high / gram",
     statLow: "Range low / gram",
     statChange: "Range change",
-    whatIf: "10 g of 21K bought a year ago would be {then} — {pct} since.",
+    whatIf: "10 g of 21K bought a year ago would be {then} - {pct} since.",
     zakatTitle: "Zakat on gold",
     zakatHint:
       "Zakat is 2.5% of the gold value once your holdings reach the nisab of 85 g of 24K gold.",
@@ -102,7 +102,7 @@ const STRINGS = {
     zakatNisab: "Nisab value (85 g)",
     zakatValue: "Gold is worth",
     zakatDue: "Zakat due (2.5%)",
-    zakatBelow: "Below the nisab — no zakat due.",
+    zakatBelow: "Below the nisab - no zakat due.",
     basketTitle: "What’s my gold worth?",
     basketHint: "Add what you own to see its worth at today’s price.",
     basketAdd: "+ Add item",
@@ -122,7 +122,7 @@ const STRINGS = {
     alertSaved: "Alert set. It checks while this page is open.",
     alertActive: "Watching {karat} {dir} {price}",
     alertRemove: "Remove",
-    alertFired: "{karat} is {price} per gram now — your alert was {dir} {target}.",
+    alertFired: "{karat} is {price} per gram now - your alert was {dir} {target}.",
     alertInvalid: "Enter a target above zero.",
     alertBlocked: "Notifications are blocked, so the alert shows here instead.",
     footerNote:
@@ -138,7 +138,7 @@ const STRINGS = {
     tagline: "سعر الذهب بلا لفّ ودوران",
     makerNote:
       "تعبت من التنقل بين مواقع التجار لأعرف شيئاً واحداً: كم يساوي الذهب اليوم؟ فبنيت هذه الصفحة. بلا حساب، بلا إعلانات، وبلا تسجيل.",
-    spotNote: "السعر الفوري — قبل أن يضيف المحل ريالاً",
+    spotNote: "السعر الفوري - قبل أن يضيف المحل ريالاً",
     stampTop: "سعر اليوم",
     chartNote: "خط واحد، سنة من الإغلاقات اليومية",
     colophon: "صفحة واحدة. بلا حساب، بلا إعلانات، بلا تتبّع.",
@@ -174,12 +174,13 @@ const STRINGS = {
     deltaVs: "{arrow} {amount} ({pct}%) عن الإغلاق السابق",
     karatLabel: "العيار",
     karatName: "عيار {n}",
-    karatOption: "عيار {n} — {code}",
+    karatOption: "عيار {n} - {code}",
     shareLead: "سعر عيار {karat} الآن {price} {unit}",
     shareWa: "شارك على واتساب",
     shareCopy: "انسخ السعر",
     shareCopied: "تم النسخ",
-    shareText: "سعر جرام الذهب عيار 21 اليوم في السعودية: {price} — {date}\n{url}",
+    shareText: "سعر الذهب في السعودية اليوم - {date}\n{lines}\n\n{url}",
+    shareLine: "عيار {karat} للجرام: {price}",
     calcTitle: "كم سيكلّفك؟",
     calcHint: "قيمة الذهب، ثم مصنعية المحل وضريبة 15%.",
     weightGrams: "الوزن (جرام)",
@@ -193,19 +194,19 @@ const STRINGS = {
     buyback: "سعر إعادة البيع التقريبي (بدون ضريبة ومصنعية)",
     notAdded: "غير مضافة",
     chartTitle: "السعر في رسمة",
-    chartHint: "عيار 24 للجرام بالريال — مرّر على أي يوم.",
+    chartHint: "عيار 24 للجرام بالريال - مرّر على أي يوم.",
     chartAria: "سعر جرام الذهب بالريال السعودي خلال الفترة المحددة",
     statHigh: "أعلى سعر / جرام",
     statLow: "أدنى سعر / جرام",
     statChange: "التغير",
-    whatIf: "شراء 10 جرام عيار 21 قبل سنة يساوي الآن {then} — {pct}.",
+    whatIf: "شراء 10 جرام عيار 21 قبل سنة يساوي الآن {then} - {pct}.",
     zakatTitle: "زكاة الذهب",
     zakatHint: "تجب الزكاة بنسبة 2.5% من قيمة الذهب عند بلوغ النصاب: 85 جراماً من عيار 24.",
     zakatEquiv: "ما يعادل عيار 24",
     zakatNisab: "قيمة النصاب (85 غ)",
     zakatValue: "قيمة ذهبك",
     zakatDue: "الزكاة المستحقة (2.5%)",
-    zakatBelow: "أقل من النصاب — لا زكاة.",
+    zakatBelow: "أقل من النصاب - لا زكاة.",
     basketTitle: "كم يساوي ذهبي؟",
     basketHint: "أضف ما تملكه لتعرف قيمته بسعر اليوم.",
     basketAdd: "+ إضافة قطعة",
@@ -225,7 +226,7 @@ const STRINGS = {
     alertSaved: "تم تحديد التنبيه، ويُفحص أثناء فتح الصفحة.",
     alertActive: "مراقبة عيار {karat} {dir} {price}",
     alertRemove: "حذف",
-    alertFired: "عيار {karat} الآن {price} للجرام — تنبيهك كان {dir} {target}.",
+    alertFired: "عيار {karat} الآن {price} للجرام - تنبيهك كان {dir} {target}.",
     alertInvalid: "أدخل سعراً أكبر من صفر.",
     alertBlocked: "الإشعارات محظورة، سيظهر التنبيه هنا بدلاً منها.",
     footerNote:
@@ -1043,10 +1044,15 @@ function checkAlert() {
 /* ---------- share ---------- */
 
 function shareText() {
-  const price = perGramFor(21);
-  if (price == null) return "";
+  if (state.perGram24 == null) return "";
+  const lines = KARATS.map(({ karat }) => {
+    const price = perGramFor(karat);
+    return price == null ? "" : t("shareLine", { karat, price: money(price) });
+  })
+    .filter(Boolean)
+    .join("\n");
   return t("shareText", {
-    price: money(price),
+    lines,
     date: dateLabel(new Date(), {
       timeZone: "Asia/Riyadh",
       day: "numeric",

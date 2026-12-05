@@ -1603,3 +1603,83 @@ h2,
     transform: none;
   }
 }
+
+/* ---------- final touches: paper, press, courtesy ---------- */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: rgba(224, 187, 116, 0.45);
+  color: var(--ink);
+}
+
+a,
+button,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 2px solid rgba(169, 119, 22, 0.55);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* the faint tooth of a real sheet, laid over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* the rotating line is written in the same pen as the rest of the notes */
+.share-lead {
+  font-family: var(--hand);
+  font-size: 1.16rem;
+  line-height: 1.25;
+  color: #8a7346;
+}
+
+[dir="rtl"] .share-lead {
+  font-family: "Rubik", "IBM Plex Sans Arabic", sans-serif;
+  font-size: 0.98rem;
+}
+
+/* buttons give a little under the finger */
+.btn:active,
+.unit-opt:active,
+.link-btn:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn:active,
+  .unit-opt:active,
+  .link-btn:active {
+    transform: none;
+  }
+}
+
+@media print {
+  body::after {
+    display: none;
+  }
+
+  .share-lead {
+    font-family: var(--hand);
+  }
+}
