@@ -70,3 +70,7 @@ npx wrangler deploy
 - Not affiliated with xaus.com or any gold dealer. Prices are indicative, not tradeable quotes — check with your local dealer before buying or selling.
 - No accounts, no cookies, no analytics, no server-side storage. Alerts and the last prices live in `localStorage`.
 - Weekend/holiday prices are the last close, so the badge shows "market closed".
+
+## Licence
+
+MIT © 2026 Heroofdarkness7788 - see [LICENSE](LICENSE). You can use, modify, sell and redistribute this code as long as the copyright notice and this permission notice stay with it.
