@@ -70,7 +70,7 @@ const STRINGS = {
     karatLabel: "Karat",
     karatName: "{n}K",
     karatOption: "{n}K — {code}",
-    shareLead: "21K is {price} {unit} right now",
+    shareLead: "{karat}K is {price} {unit} right now",
     shareWa: "Share on WhatsApp",
     shareCopy: "Copy price",
     shareCopied: "Copied",
@@ -175,7 +175,7 @@ const STRINGS = {
     karatLabel: "العيار",
     karatName: "عيار {n}",
     karatOption: "عيار {n} — {code}",
-    shareLead: "سعر عيار 21 الآن {price} {unit}",
+    shareLead: "سعر عيار {karat} الآن {price} {unit}",
     shareWa: "شارك على واتساب",
     shareCopy: "انسخ السعر",
     shareCopied: "تم النسخ",
@@ -1057,12 +1057,39 @@ function shareText() {
   });
 }
 
+let shareIndex = 0;
+let shareRotator = null;
+
+function shareLine(karat) {
+  const price = perUnitFor(karat);
+  if (price == null) return "";
+  return t("shareLead", { karat, price: money(price), unit: unitWord() });
+}
+
+function paintShareLead() {
+  el.shareLead.textContent = shareLine(KARATS[shareIndex % KARATS.length].karat);
+}
+
+function startShareRotation() {
+  if (shareRotator || KARATS.length < 2) return;
+  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  shareRotator = window.setInterval(() => {
+    shareIndex = (shareIndex + 1) % KARATS.length;
+    if (calm) {
+      paintShareLead();
+      return;
+    }
+    el.shareLead.classList.add("is-swapping");
+    window.setTimeout(() => {
+      paintShareLead();
+      el.shareLead.classList.remove("is-swapping");
+    }, 280);
+  }, 2600);
+}
+
 function renderShare() {
-  const price = perGramFor(21);
-  el.shareLead.textContent = price == null ? "" : t("shareLead", {
-    price: money(price),
-    unit: unitWord(),
-  });
+  paintShareLead();
+  startShareRotation();
   const text = shareText() || t("brand");
   el.waShare.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
