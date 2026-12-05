@@ -73,4 +73,4 @@ npx wrangler deploy
 
 ## Licence
 
-MIT © 2026 Heroofdarkness7788 - see [LICENSE](LICENSE). You can use, modify, sell and redistribute this code as long as the copyright notice and this permission notice stay with it.
+MIT © 2026 Muhammad Saleh - see [LICENSE](LICENSE). You can use, modify, sell and redistribute this code as long as the copyright notice and this permission notice stay with it.
