@@ -1187,13 +1187,13 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 [dir="rtl"] select {
-  background-position: 19px 50%, 14px 50%;
+  background-position: 14px 50%, 19px 50%;
   padding-right: 13px;
   padding-left: 36px;
 }
 
 [dir="rtl"] .basket-item select {
-  background-position: 12px 50%, 8px 50%;
+  background-position: 8px 50%, 12px 50%;
   padding-right: 9px;
   padding-left: 22px;
 }

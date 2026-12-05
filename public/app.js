@@ -224,9 +224,9 @@ const STRINGS = {
     wordBelow: "تحت",
     alertSave: "تحديد التنبيه",
     alertSaved: "تم تحديد التنبيه، ويُفحص أثناء فتح الصفحة.",
-    alertActive: "مراقبة عيار {karat} {dir} {price}",
+    alertActive: "مراقبة {karat} {dir} {price}",
     alertRemove: "حذف",
-    alertFired: "عيار {karat} الآن {price} للجرام - تنبيهك كان {dir} {target}.",
+    alertFired: "{karat} الآن {price} للجرام - تنبيهك كان {dir} {target}.",
     alertInvalid: "أدخل سعراً أكبر من صفر.",
     alertBlocked: "الإشعارات محظورة، سيظهر التنبيه هنا بدلاً منها.",
     footerNote:
@@ -747,11 +747,19 @@ function renderChart() {
   const tickIdx = Array.from({ length: tickCount }, (_, i) =>
     Math.round((i / (tickCount - 1)) * (pts.length - 1)),
   );
+  // In Arabic the text runs right to left, so the first and last labels have
+  // to anchor on the opposite side or they spill out of the plot.
+  const tickAnchor = (i) => {
+    const rtl = lang === "ar";
+    if (i === 0) return rtl ? "end" : "start";
+    if (i === pts.length - 1) return rtl ? "start" : "end";
+    return "middle";
+  };
   let ticks = "";
   for (const i of tickIdx) {
-    ticks += `<text class="axis-text" x="${x(i).toFixed(2)}" y="${H - 12}" text-anchor="${
-      i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"
-    }">${formatAxisDate(pts[i].date)}</text>`;
+    ticks += `<text class="axis-text" x="${x(i).toFixed(2)}" y="${
+      H - 12
+    }" text-anchor="${tickAnchor(i)}">${formatAxisDate(pts[i].date)}</text>`;
   }
 
   const svg = `
