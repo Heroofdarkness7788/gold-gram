@@ -9,6 +9,27 @@
       content="Live gold price per gram in Saudi Riyals for 24K, 21K, 18K and 14K, a buy calculator, a zakat calculator, a gold value tool and price history."
     />
     <meta name="theme-color" content="#f8f4ec" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gold Gram" />
+    <meta property="og:url" content="https://gold-gram.freebuff.site/" />
+    <meta property="og:title" content="جرام الذهب - سعر الذهب اليوم بالريال السعودي" />
+    <meta
+      property="og:description"
+      content="سعر جرام الذهب اليوم بالريال السعودي لعيارات 24 و21 و18 و14، مع حاسبة شراء وحاسبة زكاة. بلا حساب، بلا إعلانات."
+    />
+    <meta property="og:image" content="https://gold-gram.freebuff.site/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gold Gram - gold price per gram in Saudi riyals" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="جرام الذهب - سعر الذهب اليوم بالريال السعودي" />
+    <meta
+      name="twitter:description"
+      content="سعر جرام الذهب اليوم بالريال السعودي لعيارات 24 و21 و18 و14، مع حاسبة شراء وحاسبة زكاة. بلا حساب، بلا إعلانات."
+    />
+    <meta name="twitter:image" content="https://gold-gram.freebuff.site/og.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -158,6 +179,14 @@
             <span data-i18n="vatLabel">Add 15% VAT</span>
           </label>
 
+          <div class="field">
+            <label for="spread" data-i18n="spreadLabel">Shop's spread when it buys back (%)</label>
+            <input id="spread" type="number" min="0" max="30" step="0.5" value="10" inputmode="decimal" />
+          </div>
+          <p class="hint" data-i18n="spreadHint">
+            Shops pay under spot. Ten percent is a common starting point, not a promise.
+          </p>
+
           <div class="receipt">
             <div class="receipt-row">
               <span data-i18n="goldValue">Gold value</span>
@@ -176,8 +205,12 @@
               <span id="outTotal">—</span>
             </div>
             <div class="receipt-row muted">
-              <span data-i18n="buyback">Indicative buyback (no VAT/making)</span>
+              <span data-i18n="buyback">Sell-back price (indicative)</span>
               <span id="outBuyback">—</span>
+            </div>
+            <div class="receipt-row muted">
+              <span id="spreadRowLabel">Spread kept by the shop (10%)</span>
+              <span id="outSpread">—</span>
             </div>
           </div>
         </article>
@@ -230,8 +263,8 @@
         <article class="card tool-card">
           <h2 data-i18n="zakatTitle">Zakat on gold</h2>
           <p class="hint" data-i18n="zakatHint">
-            Zakat is 2.5% of the gold value once your holdings reach the nisab of 85 g of 24K
-            gold.
+            Zakat is 2.5% once your holdings pass the nisab. The gold nisab is 85 g of 24K, the
+            silver nisab is 595 g of silver, and many scholars use whichever is lower.
           </p>
 
           <div class="field-row">
@@ -245,18 +278,49 @@
             </div>
           </div>
 
+          <div class="field-row">
+            <div class="field">
+              <label for="zNisabBasis" data-i18n="zakatBasis">Nisab basis</label>
+              <select id="zNisabBasis">
+                <option value="gold" data-i18n="zakatBasisGold">Gold (85 g of 24K)</option>
+                <option value="silver" data-i18n="zakatBasisSilver">Silver (595 g)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="zCash" data-i18n="zakatCash">Cash and savings (SAR)</label>
+              <input id="zCash" type="number" min="0" step="100" value="0" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="zHawl" data-i18n="zakatHawlLabel">Start of your lunar year</label>
+            <input id="zHawl" type="date" />
+          </div>
+          <p class="hint" data-i18n="zakatHawlHint">
+            Zakat falls due once a full lunar year, about 354 days, has passed on wealth above the
+            nisab.
+          </p>
+
           <dl class="mini-facts">
             <div>
               <dt data-i18n="zakatEquiv">24K equivalent</dt>
               <dd id="zEquiv">—</dd>
             </div>
             <div>
-              <dt data-i18n="zakatNisab">Nisab value (85 g)</dt>
+              <dt id="zNisabLabel">Nisab value (85 g gold)</dt>
               <dd id="zNisab">—</dd>
             </div>
             <div>
               <dt data-i18n="zakatValue">Gold is worth</dt>
               <dd id="zValue">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="zakatBase">Gold plus cash</dt>
+              <dd id="zBase">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="zakatHawl">Due date (one lunar year)</dt>
+              <dd id="zHawlDue">—</dd>
             </div>
           </dl>
 
@@ -296,6 +360,61 @@
         </article>
 
         <article class="card tool-card">
+          <h2 data-i18n="quoteTitle">Is the quote fair?</h2>
+          <p class="hint" data-i18n="quoteHint">
+            Type what the shop asked and see how much of it is gold and how much is everything
+            else.
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="qTotal" data-i18n="quoteTotal">Shop's total (SAR)</label>
+              <input id="qTotal" type="number" min="0" step="1" value="5200" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="qWeight" data-i18n="weightGrams">Weight (grams)</label>
+              <input id="qWeight" type="number" min="0" step="0.1" value="10" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="qKarat" data-i18n="karatLabel">Karat</label>
+              <select id="qKarat"></select>
+            </div>
+            <div class="field">
+              <label for="qVat" data-i18n="quoteVat">VAT in the total</label>
+              <select id="qVat">
+                <option value="with" data-i18n="quoteVatWith">Included</option>
+                <option value="without" data-i18n="quoteVatWithout">Not included</option>
+              </select>
+            </div>
+          </div>
+
+          <dl class="mini-facts">
+            <div>
+              <dt data-i18n="goldValue">Gold value</dt>
+              <dd id="qGold">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="quoteMaking">Implied making charge / gram</dt>
+              <dd id="qMaking">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="quotePremium">Over the gold value</dt>
+              <dd id="qPremium">—</dd>
+            </div>
+          </dl>
+
+          <div class="zakat-due">
+            <span data-i18n="quotePerGram">You pay per gram</span>
+            <strong id="qPerGram">—</strong>
+          </div>
+
+          <p class="verdict" id="qVerdict"></p>
+        </article>
+
+        <article class="card tool-card">
           <h2 data-i18n="alertTitle">Price alert</h2>
           <p class="hint" data-i18n="alertHint">
             Get a notification when 21K crosses your target.
@@ -304,7 +423,7 @@
           <div class="field-row">
             <div class="field">
               <label for="alertPrice" data-i18n="alertTarget">Target (SAR per gram)</label>
-              <input id="alertPrice" type="number" min="0" step="1" value="500" inputmode="decimal" />
+              <input id="alertPrice" type="number" min="10" max="100000" step="1" value="500" inputmode="decimal" />
             </div>
             <div class="field">
               <label for="alertKarat" data-i18n="karatLabel">Karat</label>

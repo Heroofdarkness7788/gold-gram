@@ -8,11 +8,13 @@ Live: https://gold-gram.freebuff.site
 
 - **Spot board** - per-gram price for each karat, purity, and the day's change, with a "market closed" state on weekends.
 - **Unit switch** - gram ⇄ tola.
-- **Buy calculator** - weight × karat × making charge, VAT included.
+- **Buy calculator** - weight × karat × making charge, VAT included, plus a sell-back price with the shop's spread shown as its own line.
+- **Quote check** - work backwards from a shop's total to the making charge per gram and the premium over spot.
 - **Gold value / basket** - value a set of pieces at once.
-- **Zakat helper** - nisab threshold in SAR and the 2.5% due.
+- **Zakat helper** - gold or silver nisab, cash added to the gold, the hawl due date and the 2.5% due.
 - **Price history** - 5-year chart with a what-if slider.
-- **Price alerts** - local threshold alerts saved in the browser.
+- **Price alerts** - local threshold alerts saved in the browser, with a sane range check.
+- **Share card** - Open Graph and Twitter tags plus a 1200×630 image (`public/og.png`, drawn from `tools/og-card.svg`).
 - **Share** - WhatsApp text + copy-to-clipboard summary.
 - **Bilingual** - English and Arabic (full RTL) in one URL, toggled without a reload.
 - **Offline** - last-known prices are cached, so the page still renders without a network.

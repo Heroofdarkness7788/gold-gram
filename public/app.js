@@ -2,7 +2,10 @@ const OZ_TO_GRAM = 31.1034768;
 const GRAMS_PER_TOLA = 11.6638;
 const VAT_RATE = 0.15;
 const NISAB_24K_GRAMS = 85;
+const SILVER_NISAB_GRAMS = 595;
 const ZAKAT_RATE = 0.025;
+const ALERT_MIN = 10;
+const ALERT_MAX = 100000;
 
 const KARATS = [
   { karat: 24, purity: 0.999 },
@@ -60,11 +63,14 @@ const STRINGS = {
     badgeError: "Price unavailable",
     updated: "Updated {ago}",
     updatedSaved: "Saved price · {ago}",
+    updatedQuiet: "No change · {ago}",
+    lastClose: "Last close",
     agoSeconds: "{n}s ago",
     agoMinutes: "{n} min ago",
     agoHours: "{n} h ago",
     feedError: "Couldn’t reach the price feed. Retrying shortly.",
     marketClosed: "Gold market is closed. Reopens {when}.",
+    marketWeekend: "Weekend close. Gold reopens {when}.",
     marketBreak: "Daily settlement break. Reopens {when}.",
     deltaVs: "{arrow} {amount} ({pct}%) vs previous close",
     karatLabel: "Karat",
@@ -86,7 +92,10 @@ const STRINGS = {
     makingCharge: "Making charge",
     vatRow: "VAT (15%)",
     totalToPay: "Total to pay",
-    buyback: "Indicative buyback (no VAT/making)",
+    buyback: "Sell-back price (indicative)",
+    spreadLabel: "Shop's spread when it buys back (%)",
+    spreadHint: "Shops pay under spot. Ten percent is a common starting point, not a promise.",
+    spreadRow: "Spread kept by the shop ({pct}%)",
     notAdded: "Not added",
     chartTitle: "The price, drawn out",
     chartHint: "24K per gram in SAR - hover any day.",
@@ -95,12 +104,37 @@ const STRINGS = {
     statLow: "Range low / gram",
     statChange: "Range change",
     whatIf: "10 g of 21K bought a year ago would be {then} - {pct} since.",
+    quoteTitle: "Is the quote fair?",
+    quoteHint:
+      "Type what the shop asked and see how much of it is gold and how much is everything else.",
+    quoteTotal: "Shop's total (SAR)",
+    quoteVat: "VAT in the total",
+    quoteVatWith: "Included",
+    quoteVatWithout: "Not included",
+    quoteMaking: "Implied making charge / gram",
+    quotePremium: "Over the gold value",
+    quotePerGram: "You pay per gram",
+    quoteBelow:
+      "At or under spot for the gold alone. Check the weight and karat - that is unusual.",
+    quoteFair: "Close to spot. Normal for a plain piece.",
+    quoteNormal: "Within the usual range for worked gold.",
+    quoteHigh: "A design premium. Normal for intricate or branded work, high for a plain piece.",
     zakatTitle: "Zakat on gold",
     zakatHint:
-      "Zakat is 2.5% of the gold value once your holdings reach the nisab of 85 g of 24K gold.",
+      "Zakat is 2.5% once your holdings pass the nisab. The gold nisab is 85 g of 24K, the silver nisab is 595 g of silver, and many scholars use whichever is lower.",
     zakatEquiv: "24K equivalent",
-    zakatNisab: "Nisab value (85 g)",
+    zakatNisabGold: "Nisab value (85 g gold)",
+    zakatNisabSilver: "Nisab value (595 g silver)",
     zakatValue: "Gold is worth",
+    zakatBase: "Gold plus cash",
+    zakatBasis: "Nisab basis",
+    zakatBasisGold: "Gold (85 g of 24K)",
+    zakatBasisSilver: "Silver (595 g)",
+    zakatCash: "Cash and savings (SAR)",
+    zakatHawlLabel: "Start of your lunar year",
+    zakatHawl: "Due date (one lunar year)",
+    zakatHawlHint:
+      "Zakat falls due once a full lunar year, about 354 days, has passed on wealth above the nisab.",
     zakatDue: "Zakat due (2.5%)",
     zakatBelow: "Below the nisab - no zakat due.",
     basketTitle: "What’s my gold worth?",
@@ -123,7 +157,7 @@ const STRINGS = {
     alertActive: "Watching {karat} {dir} {price}",
     alertRemove: "Remove",
     alertFired: "{karat} is {price} per gram now - your alert was {dir} {target}.",
-    alertInvalid: "Enter a target above zero.",
+    alertInvalid: "Enter a target between 10 and 100,000 SAR per gram.",
     alertBlocked: "Notifications are blocked, so the alert shows here instead.",
     footerNote:
       "Prices are live spot conversions to riyals, refreshed about once a minute. Gold shops add making charges and 15% VAT, so the counter price is always a little higher than this.",
@@ -165,11 +199,14 @@ const STRINGS = {
     badgeError: "السعر غير متاح",
     updated: "آخر تحديث {ago}",
     updatedSaved: "سعر محفوظ · {ago}",
+    updatedQuiet: "بدون تغيير · {ago}",
+    lastClose: "آخر إغلاق",
     agoSeconds: "قبل {n} ثانية",
     agoMinutes: "قبل {n} دقيقة",
     agoHours: "قبل {n} ساعة",
     feedError: "تعذّر الوصول إلى مصدر السعر، وسنعيد المحاولة.",
     marketClosed: "سوق الذهب مغلق. يفتح {when}.",
+    marketWeekend: "إغلاق نهاية الأسبوع. يفتح السوق {when}.",
     marketBreak: "استراحة التسوية اليومية. يفتح {when}.",
     deltaVs: "{arrow} {amount} ({pct}%) عن الإغلاق السابق",
     karatLabel: "العيار",
@@ -191,7 +228,10 @@ const STRINGS = {
     makingCharge: "المصنعية",
     vatRow: "ضريبة القيمة المضافة (15%)",
     totalToPay: "الإجمالي المستحق",
-    buyback: "سعر إعادة البيع التقريبي (بدون ضريبة ومصنعية)",
+    buyback: "سعر إعادة البيع التقريبي",
+    spreadLabel: "هامش المحل عند إعادة الشراء (%)",
+    spreadHint: "المحلات تشتري بأقل من السعر الفوري. عشرة بالمئة نقطة بداية شائعة وليست وعداً.",
+    spreadRow: "ما يقتطعه المحل ({pct}%)",
     notAdded: "غير مضافة",
     chartTitle: "السعر في رسمة",
     chartHint: "عيار 24 للجرام بالريال - مرّر على أي يوم.",
@@ -200,11 +240,33 @@ const STRINGS = {
     statLow: "أدنى سعر / جرام",
     statChange: "التغير",
     whatIf: "شراء 10 جرام عيار 21 قبل سنة يساوي الآن {then} - {pct}.",
+    quoteTitle: "هل السعر عادل؟",
+    quoteHint: "أدخل ما طلبه المحل لتعرف كم منه ذهب وكم منه غيره.",
+    quoteTotal: "إجمالي سعر المحل (ريال)",
+    quoteVat: "الضريبة داخل الإجمالي",
+    quoteVatWith: "مضافة",
+    quoteVatWithout: "غير مضافة",
+    quoteMaking: "المصنعية المستنتجة / جرام",
+    quotePremium: "الزيادة عن قيمة الذهب",
+    quotePerGram: "تدفع للجرام",
+    quoteBelow: "السعر عند الفوري أو أقل منه للذهب وحده. تحقّق من الوزن والعيار، فهذا غير معتاد.",
+    quoteFair: "قريب من السعر الفوري، وهو معتاد للقطع البسيطة.",
+    quoteNormal: "داخل المدى المعتاد للذهب المشغول.",
+    quoteHigh: "علاوة تصميم. معتادة للمشغولات الدقيقة أو الماركات، ومرتفعة للقطعة البسيطة.",
     zakatTitle: "زكاة الذهب",
-    zakatHint: "تجب الزكاة بنسبة 2.5% من قيمة الذهب عند بلوغ النصاب: 85 جراماً من عيار 24.",
+    zakatHint: "تجب الزكاة بنسبة 2.5% عند بلوغ النصاب. نصاب الذهب 85 جراماً من عيار 24، ونصاب الفضة 595 جراماً، وكثير من أهل العلم يأخذون بالأقل.",
     zakatEquiv: "ما يعادل عيار 24",
-    zakatNisab: "قيمة النصاب (85 غ)",
+    zakatNisabGold: "قيمة النصاب (85 غ ذهب)",
+    zakatNisabSilver: "قيمة النصاب (595 غ فضة)",
     zakatValue: "قيمة ذهبك",
+    zakatBase: "الذهب مع النقد",
+    zakatBasis: "أساس النصاب",
+    zakatBasisGold: "الذهب (85 غ عيار 24)",
+    zakatBasisSilver: "الفضة (595 غ)",
+    zakatCash: "النقد والمدخرات (ريال)",
+    zakatHawlLabel: "بداية حولك",
+    zakatHawl: "تاريخ الاستحقاق (حول قمري)",
+    zakatHawlHint: "تستحق الزكاة بعد مرور حول قمري كامل، نحو 354 يوماً، على مال بلغ النصاب.",
     zakatDue: "الزكاة المستحقة (2.5%)",
     zakatBelow: "أقل من النصاب - لا زكاة.",
     basketTitle: "كم يساوي ذهبي؟",
@@ -227,7 +289,7 @@ const STRINGS = {
     alertActive: "مراقبة {karat} {dir} {price}",
     alertRemove: "حذف",
     alertFired: "{karat} الآن {price} للجرام - تنبيهك كان {dir} {target}.",
-    alertInvalid: "أدخل سعراً أكبر من صفر.",
+    alertInvalid: "أدخل سعراً بين 10 و100,000 ريال للجرام.",
     alertBlocked: "الإشعارات محظورة، سيظهر التنبيه هنا بدلاً منها.",
     footerNote:
       "الأسعار تحويل مباشر للسعر الفوري إلى الريال وتُحدَّث كل دقيقة تقريباً. تُضيف محلات الذهب المصنعية وضريبة 15%، لذا يكون سعر الكاشير أعلى قليلاً من هذا دائماً.",
@@ -271,8 +333,10 @@ const locale = () => (lang === "ar" ? "ar-SA-u-nu-latn" : "en-GB");
 const state = {
   perGram24: null,
   usdPerOz: null,
+  silverUsdOz: null,
   fx: 3.75,
   updatedAt: null,
+  priceChangedAt: null,
   status: "idle",
   history: [],
   rangeDays: 370,
@@ -287,6 +351,27 @@ const state = {
 };
 
 if (!UNITS[state.unit]) state.unit = "gram";
+
+// A saved alert from older builds could hold a nonsense target (a 1.00 SAR
+// alert fires on the first tick and then never again). Drop anything outside
+// the sane range instead of resurrecting it.
+const savedThreshold = Number(state.alert?.threshold);
+if (
+  !state.alert ||
+  typeof state.alert !== "object" ||
+  !Number.isFinite(savedThreshold) ||
+  savedThreshold < ALERT_MIN ||
+  savedThreshold > ALERT_MAX
+) {
+  if (state.alert != null) store.set(LS.alert, null);
+  state.alert = null;
+} else {
+  state.alert.threshold = savedThreshold;
+  state.alert.karat = KARATS.some((k) => k.karat === Number(state.alert.karat))
+    ? Number(state.alert.karat)
+    : 21;
+  state.alert.dir = state.alert.dir === "below" ? "below" : "above";
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -312,12 +397,24 @@ const el = {
   weightUnit: $("weightUnit"),
   karatSelect: $("karatSelect"),
   making: $("making"),
+  spread: $("spread"),
   vat: $("vat"),
   outGold: $("outGold"),
   outMaking: $("outMaking"),
   outVat: $("outVat"),
   outTotal: $("outTotal"),
   outBuyback: $("outBuyback"),
+  outSpread: $("outSpread"),
+  spreadRowLabel: $("spreadRowLabel"),
+  qTotal: $("qTotal"),
+  qWeight: $("qWeight"),
+  qKarat: $("qKarat"),
+  qVat: $("qVat"),
+  qGold: $("qGold"),
+  qMaking: $("qMaking"),
+  qPremium: $("qPremium"),
+  qPerGram: $("qPerGram"),
+  qVerdict: $("qVerdict"),
   chartHost: $("chartHost"),
   chartTip: $("chartTip"),
   tipDate: $("tipDate"),
@@ -328,9 +425,15 @@ const el = {
   whatIf: $("whatIf"),
   zWeight: $("zWeight"),
   zKarat: $("zKarat"),
+  zCash: $("zCash"),
+  zNisabBasis: $("zNisabBasis"),
   zEquiv: $("zEquiv"),
+  zNisabLabel: $("zNisabLabel"),
   zNisab: $("zNisab"),
   zValue: $("zValue"),
+  zBase: $("zBase"),
+  zHawl: $("zHawl"),
+  zHawlDue: $("zHawlDue"),
   zDue: $("zDue"),
   zNote: $("zNote"),
   basketList: $("basketList"),
@@ -366,6 +469,9 @@ const purityOf = (karat) =>
 const perGramFor = (karat) =>
   state.perGram24 == null ? null : state.perGram24 * purityOf(karat);
 
+const silverPerGram = () =>
+  state.silverUsdOz == null ? null : (state.silverUsdOz * state.fx) / OZ_TO_GRAM;
+
 const unitGrams = () => UNITS[state.unit];
 
 const perUnitFor = (karat) => {
@@ -386,19 +492,21 @@ const dateLabel = (value, options) =>
 
 /* ---------- market hours ---------- */
 
+// Spot gold runs from Sunday 23:00 UTC to Friday 22:00 UTC, with a one hour
+// settlement break at 22:00 UTC on the weekdays in between.
 function isMarketOpen(now = new Date()) {
   const day = now.getUTCDay();
   const hours = now.getUTCHours() + now.getUTCMinutes() / 60;
   if (day === 6) return false;
-  if (day === 5) return hours < 21.5;
-  if (day === 0) return hours >= 22;
-  return hours >= 22 || hours < 21;
+  if (day === 5) return hours < 22;
+  if (day === 0) return hours >= 23;
+  return hours >= 23 || hours < 22;
 }
 
 function nextMarketOpen(now = new Date()) {
   for (let i = 0; i <= 9; i += 1) {
     const candidate = new Date(
-      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, 22, 0),
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, 23, 0),
     );
     const day = candidate.getUTCDay();
     if (day === 5 || day === 6) continue;
@@ -468,6 +576,7 @@ function saveSpotCache() {
   store.set(LS.spot, {
     perGram24: state.perGram24,
     usdPerOz: state.usdPerOz,
+    silverUsdOz: state.silverUsdOz,
     fx: state.fx,
     at: Date.now(),
   });
@@ -478,6 +587,7 @@ function applySpotCache() {
   if (!cached || typeof cached.perGram24 !== "number") return false;
   state.perGram24 = cached.perGram24;
   state.usdPerOz = typeof cached.usdPerOz === "number" ? cached.usdPerOz : null;
+  state.silverUsdOz = typeof cached.silverUsdOz === "number" ? cached.silverUsdOz : null;
   if (typeof cached.fx === "number" && cached.fx > 0) state.fx = cached.fx;
   state.updatedAt = cached.at ? new Date(cached.at) : null;
   return true;
@@ -496,8 +606,15 @@ async function loadSpot() {
       throw new Error("unexpected payload");
     }
 
+    if (state.perGram24 == null || Math.abs(perGram - state.perGram24) > 0.0001) {
+      state.priceChangedAt = new Date();
+    } else if (state.priceChangedAt == null) {
+      state.priceChangedAt = new Date();
+    }
+
     state.perGram24 = perGram;
     state.usdPerOz = typeof data.spot_usd_oz === "number" ? data.spot_usd_oz : null;
+    state.silverUsdOz = typeof data.silver_usd_oz === "number" ? data.silver_usd_oz : null;
     if (typeof data.fx_rate === "number" && data.fx_rate > 0) state.fx = data.fx_rate;
     state.updatedAt = data.updated_at ? new Date(data.updated_at) : new Date();
     state.status = data?.data_state?.status === "stale" ? "stale" : "fresh";
@@ -558,7 +675,9 @@ function renderUpdated() {
 
   const now = new Date();
   const open = isMarketOpen(now);
-  const breakTime = open === false && now.getUTCDay() >= 1 && now.getUTCDay() <= 4;
+  const weekday = now.getUTCDay();
+  const weekend = !open && (weekday === 0 || weekday === 5 || weekday === 6);
+  const breakTime = !open && weekday >= 1 && weekday <= 4;
 
   if (state.status === "error") {
     badge.classList.add("is-error");
@@ -583,21 +702,34 @@ function renderUpdated() {
       el.liveText.textContent = t("badgeLive");
     }
 
-    const secs = Math.max(0, Math.round((Date.now() - state.updatedAt.getTime()) / 1000));
-    let ago;
-    if (secs < 90) ago = t("agoSeconds", { n: secs });
-    else if (secs < 5400) ago = t("agoMinutes", { n: Math.round(secs / 60) });
-    else ago = t("agoHours", { n: Math.round(secs / 3600) });
+    const agoFor = (ms) => {
+      const secs = Math.max(0, Math.round(ms / 1000));
+      if (secs < 90) return t("agoSeconds", { n: secs });
+      if (secs < 5400) return t("agoMinutes", { n: Math.round(secs / 60) });
+      return t("agoHours", { n: Math.round(secs / 3600) });
+    };
+    const checkedAgo = agoFor(Date.now() - state.updatedAt.getTime());
+    const stillFor =
+      state.priceChangedAt == null ? null : Date.now() - state.priceChangedAt.getTime();
+    // A shut market cannot move, and the feed keeps handing back the same close
+    // with a fresh timestamp. Say so instead of pretending the number refreshed.
+    const quiet = stillFor != null && stillFor > 5 * 60_000;
 
-    el.spotUpdated.textContent =
-      state.status === "cached" ? t("updatedSaved", { ago }) : t("updated", { ago });
+    el.spotUpdated.textContent = !open
+      ? t("lastClose")
+      : state.status === "cached"
+        ? t("updatedSaved", { ago: checkedAgo })
+        : quiet
+          ? t("updatedQuiet", { ago: agoFor(stillFor) })
+          : t("updated", { ago: checkedAgo });
   }
 
   if (!open) {
     el.marketNote.hidden = false;
-    el.marketNote.textContent = t(breakTime ? "marketBreak" : "marketClosed", {
-      when: reopenLabel(now),
-    });
+    el.marketNote.textContent = t(
+      weekend ? "marketWeekend" : breakTime ? "marketBreak" : "marketClosed",
+      { when: reopenLabel(now) },
+    );
   } else {
     el.marketNote.hidden = true;
     el.marketNote.textContent = "";
@@ -875,9 +1007,21 @@ function renderCalculator() {
   const karat = Number(el.karatSelect.value);
   const making = Math.max(0, Number.parseFloat(el.making.value) || 0);
   const perGram = perGramFor(karat);
+  const spreadPct = Math.min(30, Math.max(0, Number.parseFloat(el.spread.value) || 0));
+
+  el.spreadRowLabel.textContent = t("spreadRow", {
+    pct: fmt(spreadPct, spreadPct % 1 ? 1 : 0),
+  });
 
   if (perGram == null) {
-    for (const node of [el.outGold, el.outMaking, el.outVat, el.outTotal, el.outBuyback]) {
+    for (const node of [
+      el.outGold,
+      el.outMaking,
+      el.outVat,
+      el.outTotal,
+      el.outBuyback,
+      el.outSpread,
+    ]) {
       node.textContent = "—";
     }
     return;
@@ -887,38 +1031,103 @@ function renderCalculator() {
   const makingTotal = grams * making;
   const vatAmount = el.vat.checked ? (gold + makingTotal) * VAT_RATE : 0;
   const total = gold + makingTotal + vatAmount;
+  const sellBack = gold * (1 - spreadPct / 100);
 
   el.outGold.textContent = money(gold);
   el.outMaking.textContent = money(makingTotal);
   el.outVat.textContent = el.vat.checked ? money(vatAmount) : t("notAdded");
   el.outTotal.textContent = money(total);
-  el.outBuyback.textContent = money(gold * 0.9);
+  el.outBuyback.textContent = money(sellBack);
+  el.outSpread.textContent = money(gold - sellBack);
 }
 
 /* ---------- zakat ---------- */
 
+function hawlDueLabel() {
+  const raw = el.zHawl.value;
+  if (!raw) return "—";
+  const start = new Date(`${raw}T00:00:00Z`);
+  if (Number.isNaN(start.getTime())) return "—";
+  start.setUTCDate(start.getUTCDate() + 354);
+  return dateLabel(start, {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 function renderZakat() {
   const grams = Math.max(0, Number.parseFloat(el.zWeight.value) || 0);
   const karat = Number(el.zKarat.value);
+  const cash = Math.max(0, Number.parseFloat(el.zCash.value) || 0);
   const perGram24 = state.perGram24;
 
+  el.zHawlDue.textContent = hawlDueLabel();
+
   if (perGram24 == null) {
-    for (const node of [el.zEquiv, el.zNisab, el.zValue, el.zDue]) node.textContent = "—";
+    for (const node of [el.zEquiv, el.zNisab, el.zValue, el.zBase, el.zDue]) {
+      node.textContent = "—";
+    }
     el.zNote.hidden = true;
     return;
   }
 
   const equivalent = grams * purityOf(karat);
   const value = equivalent * perGram24;
-  const nisab = NISAB_24K_GRAMS * perGram24;
-  const due = equivalent >= NISAB_24K_GRAMS;
+  const goldNisab = NISAB_24K_GRAMS * perGram24;
+  const silverGram = silverPerGram();
+  const silverNisab = silverGram == null ? null : SILVER_NISAB_GRAMS * silverGram;
+  const useSilver = el.zNisabBasis.value === "silver" && silverNisab != null;
+  const nisab = useSilver ? silverNisab : goldNisab;
+  const base = value + cash;
+  const due = base >= nisab;
 
   el.zEquiv.textContent = `${fmt(equivalent, 2)} ${t("unitShortGram")}`;
+  el.zNisabLabel.textContent = t(useSilver ? "zakatNisabSilver" : "zakatNisabGold");
   el.zNisab.textContent = money(nisab, 0);
   el.zValue.textContent = money(value);
-  el.zDue.textContent = due ? money(value * ZAKAT_RATE) : "—";
+  el.zBase.textContent = money(base);
+  el.zDue.textContent = due ? money(base * ZAKAT_RATE) : "—";
   el.zNote.hidden = due;
   el.zNote.textContent = due ? "" : t("zakatBelow");
+}
+
+/* ---------- is the quote fair ---------- */
+
+function renderQuote() {
+  const total = Math.max(0, Number.parseFloat(el.qTotal.value) || 0);
+  const grams = Math.max(0, Number.parseFloat(el.qWeight.value) || 0);
+  const karat = Number(el.qKarat.value);
+  const perGram = perGramFor(karat);
+
+  el.qPerGram.textContent = grams > 0 && total > 0 ? money(total / grams) : "—";
+
+  if (perGram == null || grams <= 0 || total <= 0) {
+    el.qGold.textContent = "—";
+    el.qMaking.textContent = "—";
+    el.qPremium.textContent = "—";
+    el.qVerdict.textContent = "";
+    return;
+  }
+
+  const gold = grams * perGram;
+  const net = el.qVat.value === "without" ? total : total / (1 + VAT_RATE);
+  const makingPerGram = (net - gold) / grams;
+  const premium = ((net - gold) / gold) * 100;
+
+  el.qGold.textContent = money(gold);
+  el.qMaking.textContent = money(makingPerGram);
+  el.qPremium.textContent = `${premium >= 0 ? "+" : "−"}${Math.abs(premium).toFixed(1)}%`;
+  el.qVerdict.textContent = t(
+    premium <= 0
+      ? "quoteBelow"
+      : premium <= 8
+        ? "quoteFair"
+        : premium <= 20
+          ? "quoteNormal"
+          : "quoteHigh",
+  );
 }
 
 /* ---------- gold value basket ---------- */
@@ -1119,7 +1328,7 @@ function fillKaratSelects() {
       })}</option>`,
   ).join("");
 
-  for (const select of [el.karatSelect, el.zKarat, el.alertKarat]) {
+  for (const select of [el.karatSelect, el.zKarat, el.alertKarat, el.qKarat]) {
     if (!select) continue;
     const current = select.value;
     select.innerHTML = options;
@@ -1163,6 +1372,7 @@ function renderAll() {
   renderKarats();
   renderCalculator();
   renderZakat();
+  renderQuote();
   renderBasketValues();
   renderShare();
 }
@@ -1174,6 +1384,8 @@ fillKaratSelects();
 el.karatSelect.value = "21";
 el.zKarat.value = "21";
 el.alertKarat.value = "21";
+el.qKarat.value = "21";
+if (!el.zHawl.value) el.zHawl.value = new Date().toISOString().slice(0, 10);
 buildKarats();
 if (state.basket.length === 0) state.basket = [{ grams: 10, karat: 21 }];
 buildBasket();
@@ -1182,16 +1394,27 @@ renderAlert();
 
 if (state.basket.length) saveBasket();
 
+// The markup ships with grams marked active; a saved tola/oz choice has to
+// win, or the switch lies about the unit the big number is in.
+for (const button of document.querySelectorAll(".unit-opt")) {
+  button.classList.toggle("is-active", button.dataset.unit === state.unit);
+}
+
 el.weightUnit.value = "gram";
 
-for (const input of [el.weight, el.weightUnit, el.karatSelect, el.making, el.vat]) {
+for (const input of [el.weight, el.weightUnit, el.karatSelect, el.making, el.spread, el.vat]) {
   input.addEventListener("input", renderCalculator);
   input.addEventListener("change", renderCalculator);
 }
 
-for (const input of [el.zWeight, el.zKarat]) {
+for (const input of [el.zWeight, el.zKarat, el.zCash, el.zNisabBasis, el.zHawl]) {
   input.addEventListener("input", renderZakat);
   input.addEventListener("change", renderZakat);
+}
+
+for (const input of [el.qTotal, el.qWeight, el.qKarat, el.qVat]) {
+  input.addEventListener("input", renderQuote);
+  input.addEventListener("change", renderQuote);
 }
 
 el.basketAdd.addEventListener("click", () => {
@@ -1225,7 +1448,7 @@ el.langBtn.addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"))
 
 el.alertSave.addEventListener("click", () => {
   const threshold = Number.parseFloat(el.alertPrice.value);
-  if (!Number.isFinite(threshold) || threshold <= 0) {
+  if (!Number.isFinite(threshold) || threshold < ALERT_MIN || threshold > ALERT_MAX) {
     el.alertStatus.textContent = t("alertInvalid");
     return;
   }

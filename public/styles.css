@@ -418,6 +418,7 @@ main {
 }
 
 input[type="number"],
+input[type="date"],
 select {
   width: 100%;
   padding: 11px 13px;
@@ -441,6 +442,7 @@ select {
 }
 
 input[type="number"]:focus,
+input[type="date"]:focus,
 select:focus,
 button:focus-visible {
   outline: 2px solid rgba(169, 119, 22, 0.55);
@@ -999,7 +1001,7 @@ input[type="number"]::-webkit-inner-spin-button {
 
 .tools {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   align-items: start;
 }
@@ -1172,6 +1174,13 @@ input[type="number"]::-webkit-inner-spin-button {
   margin: 0;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+}
+
+.verdict {
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 .karat-price .unit {
