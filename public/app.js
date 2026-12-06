@@ -65,13 +65,16 @@ const STRINGS = {
     updatedSaved: "Saved price · {ago}",
     updatedQuiet: "No change · {ago}",
     lastClose: "Last close",
+    lastCloseAt: "Last close · {when}",
+    inHoursMinutes: "in {h} h {m} min",
+    inMinutes: "in {m} min",
     agoSeconds: "{n}s ago",
     agoMinutes: "{n} min ago",
     agoHours: "{n} h ago",
     feedError: "Couldn’t reach the price feed. Retrying shortly.",
-    marketClosed: "Gold market is closed. Reopens {when}.",
-    marketWeekend: "Weekend close. Gold reopens {when}.",
-    marketBreak: "Daily settlement break. Reopens {when}.",
+    marketClosed: "Gold market is closed. Reopens {when} ({countdown}).",
+    marketWeekend: "Weekend close. Gold reopens {when} ({countdown}).",
+    marketBreak: "Daily settlement break. Reopens {when} ({countdown}).",
     deltaVs: "{arrow} {amount} ({pct}%) vs previous close",
     karatLabel: "Karat",
     karatName: "{n}K",
@@ -201,13 +204,16 @@ const STRINGS = {
     updatedSaved: "سعر محفوظ · {ago}",
     updatedQuiet: "بدون تغيير · {ago}",
     lastClose: "آخر إغلاق",
+    lastCloseAt: "آخر إغلاق · {when}",
+    inHoursMinutes: "بعد {h} س {m} د",
+    inMinutes: "بعد {m} د",
     agoSeconds: "قبل {n} ثانية",
     agoMinutes: "قبل {n} دقيقة",
     agoHours: "قبل {n} ساعة",
     feedError: "تعذّر الوصول إلى مصدر السعر، وسنعيد المحاولة.",
-    marketClosed: "سوق الذهب مغلق. يفتح {when}.",
-    marketWeekend: "إغلاق نهاية الأسبوع. يفتح السوق {when}.",
-    marketBreak: "استراحة التسوية اليومية. يفتح {when}.",
+    marketClosed: "سوق الذهب مغلق. يفتح {when} ({countdown}).",
+    marketWeekend: "إغلاق نهاية الأسبوع. يفتح السوق {when} ({countdown}).",
+    marketBreak: "استراحة التسوية اليومية. يفتح {when} ({countdown}).",
     deltaVs: "{arrow} {amount} ({pct}%) عن الإغلاق السابق",
     karatLabel: "العيار",
     karatName: "عيار {n}",
@@ -527,6 +533,37 @@ function reopenLabel(now = new Date()) {
   });
 }
 
+// The feed re-stamps updated_at and price_as_of every few seconds even while
+// the market is shut, so neither field can say when the price last traded.
+// Work the most recent close out from the schedule instead.
+function lastCloseAt(now = new Date()) {
+  const day = now.getUTCDay();
+  const back = day === 0 ? 2 : day === 6 ? 1 : 0;
+  return new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - back, 22, 0),
+  );
+}
+
+function closeLabel(now = new Date()) {
+  return dateLabel(lastCloseAt(now), {
+    timeZone: "Asia/Riyadh",
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+}
+
+function reopenCountdown(now = new Date()) {
+  const next = nextMarketOpen(now);
+  if (!next) return "";
+  const mins = Math.max(1, Math.round((next - now) / 60000));
+  if (mins < 60) return t("inMinutes", { m: mins });
+  return t("inHoursMinutes", { h: Math.floor(mins / 60), m: mins % 60 });
+}
+
 /* ---------- karat cards ---------- */
 
 function buildKarats() {
@@ -716,7 +753,7 @@ function renderUpdated() {
     const quiet = stillFor != null && stillFor > 5 * 60_000;
 
     el.spotUpdated.textContent = !open
-      ? t("lastClose")
+      ? t("lastCloseAt", { when: closeLabel(now) })
       : state.status === "cached"
         ? t("updatedSaved", { ago: checkedAgo })
         : quiet
@@ -728,7 +765,7 @@ function renderUpdated() {
     el.marketNote.hidden = false;
     el.marketNote.textContent = t(
       weekend ? "marketWeekend" : breakTime ? "marketBreak" : "marketClosed",
-      { when: reopenLabel(now) },
+      { when: reopenLabel(now), countdown: reopenCountdown(now) },
     );
   } else {
     el.marketNote.hidden = true;
@@ -1516,3 +1553,11 @@ loadHistory();
 setInterval(loadSpot, 60_000);
 setInterval(renderUpdated, 15_000);
 setInterval(loadHistory, 30 * 60_000);
+
+// A tab that sat in the background (or a sleeping phone) resumes with an old
+// number and a throttled timer, so pull a fresh quote the moment it is back.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  loadSpot();
+  renderUpdated();
+});
