@@ -64,6 +64,7 @@ const STRINGS = {
     updated: "Updated {ago}",
     updatedSaved: "Saved price · {ago}",
     updatedQuiet: "No change · {ago}",
+    backupFeed: "backup feed",
     lastClose: "Last close",
     lastCloseAt: "Last close · {when}",
     inHoursMinutes: "in {h} h {m} min",
@@ -203,6 +204,7 @@ const STRINGS = {
     updated: "آخر تحديث {ago}",
     updatedSaved: "سعر محفوظ · {ago}",
     updatedQuiet: "بدون تغيير · {ago}",
+    backupFeed: "مصدر احتياطي",
     lastClose: "آخر إغلاق",
     lastCloseAt: "آخر إغلاق · {when}",
     inHoursMinutes: "بعد {h} س {m} د",
@@ -343,6 +345,7 @@ const state = {
   fx: 3.75,
   updatedAt: null,
   priceChangedAt: null,
+  priceSource: "primary",
   status: "idle",
   history: [],
   rangeDays: 370,
@@ -655,6 +658,7 @@ async function loadSpot() {
     if (typeof data.fx_rate === "number" && data.fx_rate > 0) state.fx = data.fx_rate;
     state.updatedAt = data.updated_at ? new Date(data.updated_at) : new Date();
     state.status = data?.data_state?.status === "stale" ? "stale" : "fresh";
+    state.priceSource = data?.price_source === "gold-api.com" ? "backup" : "primary";
     saveSpotCache();
     renderAll();
     checkAlert();
@@ -752,13 +756,17 @@ function renderUpdated() {
     // with a fresh timestamp. Say so instead of pretending the number refreshed.
     const quiet = stillFor != null && stillFor > 5 * 60_000;
 
-    el.spotUpdated.textContent = !open
-      ? t("lastCloseAt", { when: closeLabel(now) })
-      : state.status === "cached"
-        ? t("updatedSaved", { ago: checkedAgo })
-        : quiet
-          ? t("updatedQuiet", { ago: agoFor(stillFor) })
-          : t("updated", { ago: checkedAgo });
+    // If the main feed stalled and the backup is carrying the price, say so
+    // rather than letting the number look like it came from the old source.
+    const backupNote = state.priceSource === "backup" ? ` · ${t("backupFeed")}` : "";
+    el.spotUpdated.textContent =
+      (!open
+        ? t("lastCloseAt", { when: closeLabel(now) })
+        : state.status === "cached"
+          ? t("updatedSaved", { ago: checkedAgo })
+          : quiet
+            ? t("updatedQuiet", { ago: agoFor(stillFor) })
+            : t("updated", { ago: checkedAgo })) + backupNote;
   }
 
   if (!open) {
